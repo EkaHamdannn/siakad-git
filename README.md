@@ -7,15 +7,44 @@ Struktur awal proyek untuk pengembangan Sistem Informasi Akademik Sederhana (SIA
 ```text
 .
 ├── config/
-│   └── .gitkeep
+│   ├── config.development.js
+│   ├── config.js
+│   ├── config.production.js
+│   └── config.testing.js
 ├── css/
 │   └── .gitkeep
 ├── js/
-│   └── .gitkeep
+│   ├── .gitkeep
+│   ├── app.js
+│   ├── krs.js
+│   ├── mahasiswa.js
+│   └── nilai.js
 ├── tests/
-│   └── .gitkeep
+│   ├── krs.test.js
+│   ├── mahasiswa.test.js
+│   ├── nilai.test.js
+│   └── regresi.test.js
+├── .env.example
+├── .gitignore
+├── CHANGELOG.md
 ├── index.html
+├── krs.html
+├── nilai.html
 └── README.md
+```
+
+## Cara Menjalankan
+
+1. Pastikan folder proyek berada di direktori `htdocs` XAMPP (misalnya `C:\xampp\htdocs\siakad-git`).
+2. Jalankan layanan **Apache** melalui XAMPP Control Panel.
+3. Buka browser dan akses `http://localhost/siakad-git`.
+
+## Cara Menjalankan Pengujian
+
+Pengujian unit menggunakan modul bawaan Node.js (`node:test` dan `node:assert/strict`) tanpa dependensi eksternal. Jalankan perintah berikut dari direktori root proyek:
+
+```bash
+node --test
 ```
 
 ## Konfigurasi Lingkungan
