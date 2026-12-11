@@ -8,13 +8,20 @@
     :root {
       --bg-start: #f4f7fb;
       --bg-end: #e9eff8;
-      --surface: rgba(255, 255, 255, 0.88);
-      --border: rgba(15, 23, 42, 0.08);
+      --surface: rgba(255, 255, 255, 0.92);
+      --border: rgba(15, 23, 42, 0.1);
       --text-primary: #0f172a;
       --text-secondary: #475569;
       --text-muted: #64748b;
       --accent: #1d4ed8;
+      --accent-hover: #1e40af;
       --accent-soft: rgba(29, 78, 216, 0.1);
+      --success-bg: #ecfdf5;
+      --success-border: #a7f3d0;
+      --success-text: #065f46;
+      --error-bg: #fef2f2;
+      --error-border: #fecaca;
+      --error-text: #991b1b;
       --shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
     }
 
@@ -38,9 +45,9 @@
     }
 
     header {
-      padding: 1.5rem 2rem;
+      padding: 1.25rem 2rem;
       border-bottom: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.6);
+      background: rgba(255, 255, 255, 0.65);
       backdrop-filter: blur(10px);
     }
 
@@ -75,68 +82,116 @@
       padding: 2.5rem 1.5rem;
     }
 
-    .skeleton-card {
+    .card {
       width: 100%;
-      max-width: 640px;
-      padding: 3rem 2.5rem;
+      max-width: 520px;
+      padding: 2.5rem 2.25rem;
       border-radius: 20px;
       background: var(--surface);
       border: 1px solid var(--border);
       box-shadow: var(--shadow);
       backdrop-filter: blur(14px);
-      text-align: center;
     }
 
     .badge {
       display: inline-block;
-      padding: 0.35rem 0.9rem;
+      padding: 0.3rem 0.85rem;
       border-radius: 999px;
       background: var(--accent-soft);
       color: var(--accent);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
       letter-spacing: 0.04em;
       text-transform: uppercase;
-      margin-bottom: 1.25rem;
+      margin-bottom: 0.9rem;
     }
 
     h1 {
-      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-size: clamp(1.45rem, 2.8vw, 1.85rem);
       font-weight: 700;
       line-height: 1.25;
-      margin-bottom: 0.85rem;
+      margin-bottom: 0.45rem;
       color: var(--text-primary);
     }
 
-    p {
+    .subtitle {
       color: var(--text-secondary);
-      font-size: 1rem;
-      max-width: 46ch;
-      margin: 0 auto 2rem;
+      font-size: 0.95rem;
+      margin-bottom: 1.75rem;
     }
 
-    .divider {
-      height: 1px;
+    .form-group {
+      margin-bottom: 1.15rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 0.4rem;
+    }
+
+    input[type="text"] {
       width: 100%;
-      background: var(--border);
-      margin-bottom: 1.5rem;
-    }
-
-    .folders {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.6rem;
-    }
-
-    .folder-pill {
-      padding: 0.4rem 0.85rem;
-      border-radius: 8px;
-      background: #f8fafc;
+      padding: 0.72rem 0.9rem;
+      border-radius: 10px;
       border: 1px solid var(--border);
-      color: var(--text-muted);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.85rem;
+      background: #ffffff;
+      color: var(--text-primary);
+      font-size: 0.95rem;
+      font-family: inherit;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input[type="text"]:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    button[type="submit"] {
+      width: 100%;
+      margin-top: 0.5rem;
+      padding: 0.8rem 1.25rem;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #1d4ed8, #0284c7);
+      color: #ffffff;
+      font-size: 0.96rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(29, 78, 216, 0.22);
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    button[type="submit"]:hover {
+      background: linear-gradient(135deg, var(--accent-hover), #0369a1);
+    }
+
+    button[type="submit"]:active {
+      transform: translateY(1px);
+    }
+
+    .message {
+      margin-top: 1.25rem;
+      padding: 0.8rem 1rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .message--success {
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: var(--success-text);
+    }
+
+    .message--error {
+      background: var(--error-bg);
+      border: 1px solid var(--error-border);
+      color: var(--error-text);
     }
 
     footer {
@@ -156,25 +211,59 @@
   </header>
 
   <main>
-    <section class="skeleton-card" aria-label="Kerangka Awal Proyek">
-      <span class="badge">Kerangka Awal Proyek</span>
-      <h1>Sistem Informasi Akademik Sederhana</h1>
-      <p>
-        Halaman ini merupakan kerangka dasar aplikasi. Fitur dan modul akan
-        dikembangkan pada tahap berikutnya.
+    <section class="card" aria-label="Tambah Data Mahasiswa">
+      <span class="badge">Data Mahasiswa</span>
+      <h1>Tambah Data Mahasiswa</h1>
+      <p class="subtitle">
+        Masukkan informasi mahasiswa untuk disimpan ke penyimpanan lokal.
       </p>
-      <div class="divider"></div>
-      <div class="folders" aria-label="Struktur Direktori">
-        <span class="folder-pill">css/</span>
-        <span class="folder-pill">js/</span>
-        <span class="folder-pill">config/</span>
-        <span class="folder-pill">tests/</span>
-      </div>
+
+      <form id="form-mahasiswa" novalidate>
+        <div class="form-group">
+          <label for="nim">NIM</label>
+          <input
+            type="text"
+            id="nim"
+            name="nim"
+            placeholder="Contoh: 202601001"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="nama">Nama</label>
+          <input
+            type="text"
+            id="nama"
+            name="nama"
+            placeholder="Contoh: Budi Santoso"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="prodi">Program Studi</label>
+          <input
+            type="text"
+            id="prodi"
+            name="prodi"
+            placeholder="Contoh: Teknik Informatika"
+            required
+          />
+        </div>
+
+        <button type="submit" id="btn-simpan">Simpan</button>
+      </form>
+
+      <div id="pesan" class="message" role="status" aria-live="polite" hidden></div>
     </section>
   </main>
 
   <footer>
-    SIAKAD &mdash; Struktur Awal Proyek
+    SIAKAD &mdash; Sistem Informasi Akademik Sederhana
   </footer>
+
+  <script src="js/mahasiswa.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>
