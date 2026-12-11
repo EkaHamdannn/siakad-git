@@ -13,11 +13,40 @@ function ambilDaftarMahasiswa() {
   }
 }
 
+function escapeHtml(teks) {
+  return String(teks ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 function tampilkanPesan(elemen, teks, tipe) {
   if (!elemen) return;
   elemen.textContent = teks;
   elemen.className = `message message--${tipe}`;
   elemen.hidden = false;
+}
+
+function renderTabelMahasiswa(tbody, elemenJumlah) {
+  if (!tbody) return;
+  const daftar = ambilDaftarMahasiswa();
+
+  if (elemenJumlah) {
+    elemenJumlah.textContent = `${daftar.length} data`;
+  }
+
+  if (daftar.length === 0) {
+    tbody.innerHTML = '<tr class="empty-row"><td colspan="5">Belum ada data mahasiswa.</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = daftar
+    .map(
+      (mhs, index) => `<tr><td>${index + 1}</td><td>${escapeHtml(mhs.nim)}</td><td>${escapeHtml(mhs.nama)}</td><td>${escapeHtml(mhs.prodi ?? mhs.programStudi ?? '')}</td><td></td></tr>`
+    )
+    .join('');
 }
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -26,6 +55,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const inputNama = document.getElementById('nama');
   const inputProdi = document.getElementById('prodi');
   const elemenPesan = document.getElementById('pesan');
+  const tbodyMahasiswa = document.getElementById('tabel-mahasiswa');
+  const elemenJumlah = document.getElementById('jumlah-mahasiswa');
+
+  renderTabelMahasiswa(tbodyMahasiswa, elemenJumlah);
 
   if (!form) return;
 
@@ -44,6 +77,7 @@ document.addEventListener('DOMContentLoaded', () => {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(daftarBaru));
       form.reset();
       inputNim.focus();
+      renderTabelMahasiswa(tbodyMahasiswa, elemenJumlah);
       tampilkanPesan(elemenPesan, 'Data mahasiswa berhasil disimpan.', 'success');
     } catch (error) {
       tampilkanPesan(elemenPesan, error.message, 'error');
