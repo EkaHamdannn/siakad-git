@@ -1,0 +1,7 @@
+.env
+.env.local
+*.log
+node_modules/
+config/config.local.js
+.DS_Store
+Thumbs.db
