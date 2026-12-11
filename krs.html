@@ -57,6 +57,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
       gap: 1rem;
     }
 
@@ -82,15 +83,20 @@
       box-shadow: 0 6px 16px rgba(29, 78, 216, 0.25);
     }
 
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
     .nav-link {
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
       padding: 0.45rem 0.95rem;
       border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #ffffff;
-      color: var(--text-primary);
+      border: 1px solid transparent;
+      color: var(--text-secondary);
       text-decoration: none;
       font-size: 0.88rem;
       font-weight: 600;
@@ -98,9 +104,15 @@
     }
 
     .nav-link:hover {
-      border-color: var(--accent);
+      border-color: var(--border);
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.85);
+    }
+
+    .nav-link.active {
+      background: var(--accent-soft);
+      border-color: rgba(29, 78, 216, 0.2);
       color: var(--accent);
-      background: #f8fafc;
     }
 
     main {
@@ -337,7 +349,11 @@
         <span class="brand-mark">S</span>
         <span>SIAKAD</span>
       </div>
-      <a href="index.html" class="nav-link">&larr; Kembali ke Data Mahasiswa</a>
+      <nav class="nav-menu" aria-label="Menu Utama">
+        <a href="index.html" class="nav-link">Data Mahasiswa</a>
+        <a href="krs.html" class="nav-link active" aria-current="page">KRS</a>
+        <a href="nilai.html" class="nav-link">Nilai</a>
+      </nav>
     </div>
   </header>
 
