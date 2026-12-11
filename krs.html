@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KRS — SIAKAD Sistem Informasi Akademik Sederhana</title>
+  <style>
+    :root {
+      --bg-start: #f4f7fb;
+      --bg-end: #e9eff8;
+      --surface: rgba(255, 255, 255, 0.92);
+      --border: rgba(15, 23, 42, 0.1);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent: #1d4ed8;
+      --accent-hover: #1e40af;
+      --accent-soft: rgba(29, 78, 216, 0.1);
+      --success-bg: #ecfdf5;
+      --success-border: #a7f3d0;
+      --success-text: #065f46;
+      --error-bg: #fef2f2;
+      --error-border: #fecaca;
+      --error-text: #991b1b;
+      --shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-primary);
+      background:
+        radial-gradient(circle at 15% 20%, rgba(29, 78, 216, 0.09), transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(14, 165, 233, 0.09), transparent 40%),
+        linear-gradient(135deg, var(--bg-start), var(--bg-end));
+      line-height: 1.6;
+    }
+
+    header {
+      padding: 1.25rem 2rem;
+      border-bottom: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(10px);
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--text-primary);
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #1d4ed8, #0284c7);
+      color: #ffffff;
+      font-size: 0.95rem;
+      font-weight: 800;
+      box-shadow: 0 6px 16px rgba(29, 78, 216, 0.25);
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.45rem 0.95rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text-primary);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+    }
+
+    .nav-link:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: #f8fafc;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.75rem;
+      padding: 2.5rem 1.5rem;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 760px;
+      padding: 2.25rem;
+      border-radius: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+    }
+
+    .card--form {
+      max-width: 520px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 0.9rem;
+    }
+
+    h1 {
+      font-size: clamp(1.45rem, 2.8vw, 1.85rem);
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 0.45rem;
+      color: var(--text-primary);
+    }
+
+    .subtitle {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.15rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 0.4rem;
+    }
+
+    select {
+      width: 100%;
+      padding: 0.72rem 0.9rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text-primary);
+      font-size: 0.95rem;
+      font-family: inherit;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    button[type="submit"] {
+      width: 100%;
+      margin-top: 0.5rem;
+      padding: 0.8rem 1.25rem;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #1d4ed8, #0284c7);
+      color: #ffffff;
+      font-size: 0.96rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(29, 78, 216, 0.22);
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    button[type="submit"]:hover {
+      background: linear-gradient(135deg, var(--accent-hover), #0369a1);
+    }
+
+    button[type="submit"]:active {
+      transform: translateY(1px);
+    }
+
+    .message {
+      margin-top: 1.25rem;
+      padding: 0.8rem 1rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .message--success {
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: var(--success-text);
+    }
+
+    .message--error {
+      background: var(--error-bg);
+      border: 1px solid var(--error-border);
+      color: var(--error-text);
+    }
+
+    .table-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .table-header h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .table-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .sks-pill {
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .table-wrapper {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #ffffff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.92rem;
+    }
+
+    thead {
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th,
+    td {
+      padding: 0.8rem 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: rgba(29, 78, 216, 0.03);
+    }
+
+    .empty-row td {
+      text-align: center;
+      color: var(--text-muted);
+      padding: 1.75rem 1rem;
+    }
+
+    tfoot td {
+      background: #f8fafc;
+      font-weight: 700;
+      color: var(--text-primary);
+      border-top: 1px solid var(--border);
+      border-bottom: none;
+    }
+
+    .total-label {
+      text-align: right;
+      color: var(--text-secondary);
+    }
+
+    footer {
+      padding: 1.25rem 2rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-mark">S</span>
+        <span>SIAKAD</span>
+      </div>
+      <a href="index.html" class="nav-link">&larr; Kembali ke Data Mahasiswa</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="card card--form" aria-label="Pengambilan KRS">
+      <span class="badge">Kartu Rencana Studi</span>
+      <h1>Pengambilan KRS</h1>
+      <p class="subtitle">
+        Pilih mahasiswa dan mata kuliah (maksimal 24 SKS per mahasiswa).
+      </p>
+
+      <form id="form-krs" novalidate>
+        <div class="form-group">
+          <label for="mahasiswa">Mahasiswa</label>
+          <select id="mahasiswa" name="mahasiswa" required>
+            <option value="">-- Pilih Mahasiswa --</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="mata-kuliah">Mata Kuliah</label>
+          <select id="mata-kuliah" name="mataKuliah" required>
+            <option value="">-- Pilih Mata Kuliah --</option>
+          </select>
+        </div>
+
+        <button type="submit" id="btn-ambil">Ambil</button>
+      </form>
+
+      <div id="pesan" class="message" role="status" aria-live="polite" hidden></div>
+    </section>
+
+    <section class="card" aria-label="Daftar KRS">
+      <div class="table-header">
+        <h2>Daftar KRS</h2>
+        <div class="table-meta">
+          <span id="jumlah-krs">0 mata kuliah</span>
+          <span id="total-sks" class="sks-pill">0 / 24 SKS</span>
+        </div>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>NIM</th>
+              <th>Kode MK</th>
+              <th>Mata Kuliah</th>
+              <th>SKS</th>
+            </tr>
+          </thead>
+          <tbody id="tabel-krs"></tbody>
+          <tfoot id="tfoot-krs" hidden>
+            <tr>
+              <td colspan="4" class="total-label">Total SKS</td>
+              <td id="tfoot-total-sks">0</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    SIAKAD &mdash; Sistem Informasi Akademik Sederhana
+  </footer>
+
+  <script src="js/krs.js"></script>
+  <script>
+    const MAHASISWA_KEY = 'siakad_mahasiswa';
+    const KRS_KEY = 'siakad_krs';
+
+    function ambilDariStorage(key) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function escapeHtml(teks) {
+      return String(teks ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function tampilkanPesan(elemen, teks, tipe) {
+      if (!elemen) return;
+      elemen.textContent = teks;
+      elemen.className = `message message--${tipe}`;
+      elemen.hidden = false;
+    }
+
+    function isiDropdownMahasiswa(selectEl) {
+      const daftarMahasiswa = ambilDariStorage(MAHASISWA_KEY);
+      const pilihanSebelumnya = selectEl.value;
+
+      selectEl.innerHTML = '';
+      const opsiDefault = document.createElement('option');
+      opsiDefault.value = '';
+      opsiDefault.textContent =
+        daftarMahasiswa.length === 0
+          ? '-- Belum ada data mahasiswa --'
+          : '-- Pilih Mahasiswa --';
+      selectEl.appendChild(opsiDefault);
+
+      daftarMahasiswa.forEach((mhs) => {
+        const opsi = document.createElement('option');
+        opsi.value = mhs.nim;
+        const prodi = mhs.prodi ?? mhs.programStudi ?? '';
+        opsi.textContent = prodi ? `${mhs.nim} — ${mhs.nama} (${prodi})` : `${mhs.nim} — ${mhs.nama}`;
+        selectEl.appendChild(opsi);
+      });
+
+      if (pilihanSebelumnya) {
+        selectEl.value = pilihanSebelumnya;
+      }
+    }
+
+    function isiDropdownMataKuliah(selectEl) {
+      selectEl.innerHTML = '<option value="">-- Pilih Mata Kuliah --</option>';
+      DAFTAR_MATA_KULIAH.forEach((mk) => {
+        const opsi = document.createElement('option');
+        opsi.value = mk.kode;
+        opsi.textContent = `${mk.kode} — ${mk.nama} (${mk.sks} SKS)`;
+        selectEl.appendChild(opsi);
+      });
+    }
+
+    function renderTabelKrs(tbody, tfoot, tfootTotalSks, elemenJumlah, elemenTotalSks, nimDipilih) {
+      const daftarKrs = ambilDariStorage(KRS_KEY);
+      const daftarTampil = nimDipilih
+        ? daftarKrs.filter((item) => String(item.nim).trim() === nimDipilih)
+        : daftarKrs;
+
+      const totalSks = nimDipilih
+        ? hitungTotalSks(daftarKrs, nimDipilih)
+        : daftarTampil.reduce((total, item) => total + (Number(item.sks) || 0), 0);
+
+      elemenJumlah.textContent = `${daftarTampil.length} mata kuliah`;
+      elemenTotalSks.textContent = nimDipilih
+        ? `Total: ${totalSks} / 24 SKS`
+        : `Total: ${totalSks} SKS`;
+
+      if (daftarTampil.length === 0) {
+        tbody.innerHTML = '<tr class="empty-row"><td colspan="5">Belum ada data KRS.</td></tr>';
+        if (tfoot) tfoot.hidden = true;
+        return;
+      }
+
+      tbody.innerHTML = daftarTampil
+        .map(
+          (item, index) =>
+            `<tr><td>${index + 1}</td><td>${escapeHtml(item.nim)}</td><td>${escapeHtml(item.kodeMk)}</td><td>${escapeHtml(item.namaMk)}</td><td>${escapeHtml(item.sks)}</td></tr>`
+        )
+        .join('');
+
+      if (tfoot && tfootTotalSks) {
+        tfootTotalSks.textContent = nimDipilih ? `${totalSks} / 24 SKS` : `${totalSks} SKS`;
+        tfoot.hidden = false;
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('form-krs');
+      const selectMahasiswa = document.getElementById('mahasiswa');
+      const selectMataKuliah = document.getElementById('mata-kuliah');
+      const elemenPesan = document.getElementById('pesan');
+      const tbodyKrs = document.getElementById('tabel-krs');
+      const tfootKrs = document.getElementById('tfoot-krs');
+      const tfootTotalSks = document.getElementById('tfoot-total-sks');
+      const elemenJumlah = document.getElementById('jumlah-krs');
+      const elemenTotalSks = document.getElementById('total-sks');
+
+      isiDropdownMahasiswa(selectMahasiswa);
+      isiDropdownMataKuliah(selectMataKuliah);
+      renderTabelKrs(tbodyKrs, tfootKrs, tfootTotalSks, elemenJumlah, elemenTotalSks, selectMahasiswa.value);
+
+      selectMahasiswa.addEventListener('change', () => {
+        renderTabelKrs(tbodyKrs, tfootKrs, tfootTotalSks, elemenJumlah, elemenTotalSks, selectMahasiswa.value);
+      });
+
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+
+        const nim = selectMahasiswa.value;
+        const kodeMk = selectMataKuliah.value;
+        const daftarSaatIni = ambilDariStorage(KRS_KEY);
+
+        try {
+          const daftarBaru = tambahKrs(daftarSaatIni, nim, kodeMk);
+          localStorage.setItem(KRS_KEY, JSON.stringify(daftarBaru));
+          selectMataKuliah.value = '';
+          renderTabelKrs(tbodyKrs, tfootKrs, tfootTotalSks, elemenJumlah, elemenTotalSks, nim);
+          tampilkanPesan(elemenPesan, 'Mata kuliah berhasil diambil ke KRS.', 'success');
+        } catch (error) {
+          tampilkanPesan(elemenPesan, error.message, 'error');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
