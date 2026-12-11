@@ -30,6 +30,11 @@ function tambahMahasiswa(daftar, data) {
     throw new Error('Program studi tidak boleh kosong.');
   }
 
+  const sudahTerdaftar = daftar.some((mhs) => String(mhs?.nim ?? '').trim() === nim);
+  if (sudahTerdaftar) {
+    throw new Error('NIM sudah terdaftar');
+  }
+
   const mahasiswaBaru = usesProgramStudi
     ? { nim, nama, programStudi: prodi }
     : { nim, nama, prodi };

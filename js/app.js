@@ -38,7 +38,7 @@ function renderTabelMahasiswa(tbody, elemenJumlah) {
   }
 
   if (daftar.length === 0) {
-    tbody.innerHTML = '<tr class="empty-row"><td colspan="5">Belum ada data mahasiswa.</td></tr>';
+    tbody.innerHTML = '<tr class="empty-row"><td colspan="7">Belum ada data mahasiswa.</td></tr>';
     return;
   }
 
