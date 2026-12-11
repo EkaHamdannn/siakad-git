@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -295,6 +296,7 @@
     }
   </style>
 </head>
+
 <body>
   <header>
     <div class="brand">
@@ -314,35 +316,17 @@
       <form id="form-mahasiswa" novalidate>
         <div class="form-group">
           <label for="nim">NIM</label>
-          <input
-            type="text"
-            id="nim"
-            name="nim"
-            placeholder="Contoh: 202601001"
-            required
-          />
+          <input type="text" id="nim" name="nim" placeholder="Contoh: 202601001" required />
         </div>
 
         <div class="form-group">
           <label for="nama">Nama</label>
-          <input
-            type="text"
-            id="nama"
-            name="nama"
-            placeholder="Contoh: Budi Santoso"
-            required
-          />
+          <input type="text" id="nama" name="nama" placeholder="Contoh: Budi Santoso" required />
         </div>
 
         <div class="form-group">
           <label for="prodi">Program Studi</label>
-          <input
-            type="text"
-            id="prodi"
-            name="prodi"
-            placeholder="Contoh: Teknik Informatika"
-            required
-          />
+          <input type="text" id="prodi" name="prodi" placeholder="Contoh: Teknik Informatika" required />
         </div>
 
         <button type="submit" id="btn-simpan">Simpan</button>
@@ -359,7 +343,15 @@
       <div class="table-wrapper">
         <table>
           <thead>
-            <tr><th>No</th><th>NIM</th><th>Nama</th><th>Program Studi</th><th>Total SKS</th><th>Aksi</th></tr>
+            <tr>
+              <th>No</th>
+              <th>NIM</th>
+              <th>Nama</th>
+              <th>Program Studi</th>
+              <th>Total SKS</th>
+              <th>IPK</th>
+              <th>Aksi</th>
+            </tr>
           </thead>
           <tbody id="tabel-mahasiswa"></tbody>
         </table>
@@ -373,6 +365,8 @@
 
   <script src="js/mahasiswa.js"></script>
   <script src="js/krs.js"></script>
+  <script src="js/nilai.js"></script>
   <script src="js/app.js"></script>
 </body>
+
 </html>

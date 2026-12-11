@@ -44,7 +44,7 @@ function renderTabelMahasiswa(tbody, elemenJumlah) {
 
   tbody.innerHTML = daftar
     .map(
-      (mhs, index) => `<tr><td>${index + 1}</td><td>${escapeHtml(mhs.nim)}</td><td>${escapeHtml(mhs.nama)}</td><td>${escapeHtml(mhs.prodi ?? mhs.programStudi ?? '')}</td><td>${typeof hitungTotalSks === 'function' ? hitungTotalSks(JSON.parse(localStorage.getItem('siakad_krs') || '[]'), mhs.nim) : 0}</td><td><button type="button" class="btn-hapus" data-nim="${escapeHtml(mhs.nim)}">Hapus</button></td></tr>`
+      (mhs, index) => `<tr><td>${index + 1}</td><td>${escapeHtml(mhs.nim)}</td><td>${escapeHtml(mhs.nama)}</td><td>${escapeHtml(mhs.prodi ?? mhs.programStudi ?? '')}</td><td>${typeof hitungTotalSks === 'function' ? hitungTotalSks(JSON.parse(localStorage.getItem('siakad_krs') || '[]'), mhs.nim) : 0}</td><td>${typeof hitungIpk === 'function' ? hitungIpk(JSON.parse(localStorage.getItem('siakad_nilai') || '[]'), mhs.nim).toFixed(2) : '0.00'}</td><td><button type="button" class="btn-hapus" data-nim="${escapeHtml(mhs.nim)}">Hapus</button></td></tr>`
     )
     .join('');
 }
