@@ -309,6 +309,19 @@
       padding: 1.75rem 1rem;
     }
 
+    tfoot td {
+      background: #f8fafc;
+      font-weight: 700;
+      color: var(--text-primary);
+      border-top: 1px solid var(--border);
+      border-bottom: none;
+    }
+
+    .total-label {
+      text-align: right;
+      color: var(--text-secondary);
+    }
+
     footer {
       padding: 1.25rem 2rem;
       text-align: center;
@@ -377,6 +390,12 @@
             </tr>
           </thead>
           <tbody id="tabel-krs"></tbody>
+          <tfoot id="tfoot-krs" hidden>
+            <tr>
+              <td colspan="4" class="total-label">Total SKS</td>
+              <td id="tfoot-total-sks">0</td>
+            </tr>
+          </tfoot>
         </table>
       </div>
     </section>
@@ -454,20 +473,24 @@
       });
     }
 
-    function renderTabelKrs(tbody, elemenJumlah, elemenTotalSks, nimDipilih) {
+    function renderTabelKrs(tbody, tfoot, tfootTotalSks, elemenJumlah, elemenTotalSks, nimDipilih) {
       const daftarKrs = ambilDariStorage(KRS_KEY);
       const daftarTampil = nimDipilih
         ? daftarKrs.filter((item) => String(item.nim).trim() === nimDipilih)
         : daftarKrs;
 
-      const totalSks = nimDipilih ? hitungTotalSks(daftarKrs, nimDipilih) : 0;
+      const totalSks = nimDipilih
+        ? hitungTotalSks(daftarKrs, nimDipilih)
+        : daftarTampil.reduce((total, item) => total + (Number(item.sks) || 0), 0);
+
       elemenJumlah.textContent = `${daftarTampil.length} mata kuliah`;
       elemenTotalSks.textContent = nimDipilih
         ? `Total: ${totalSks} / 24 SKS`
-        : 'Pilih mahasiswa untuk hitung SKS';
+        : `Total: ${totalSks} SKS`;
 
       if (daftarTampil.length === 0) {
         tbody.innerHTML = '<tr class="empty-row"><td colspan="5">Belum ada data KRS.</td></tr>';
+        if (tfoot) tfoot.hidden = true;
         return;
       }
 
@@ -477,6 +500,11 @@
             `<tr><td>${index + 1}</td><td>${escapeHtml(item.nim)}</td><td>${escapeHtml(item.kodeMk)}</td><td>${escapeHtml(item.namaMk)}</td><td>${escapeHtml(item.sks)}</td></tr>`
         )
         .join('');
+
+      if (tfoot && tfootTotalSks) {
+        tfootTotalSks.textContent = nimDipilih ? `${totalSks} / 24 SKS` : `${totalSks} SKS`;
+        tfoot.hidden = false;
+      }
     }
 
     document.addEventListener('DOMContentLoaded', () => {
@@ -485,15 +513,17 @@
       const selectMataKuliah = document.getElementById('mata-kuliah');
       const elemenPesan = document.getElementById('pesan');
       const tbodyKrs = document.getElementById('tabel-krs');
+      const tfootKrs = document.getElementById('tfoot-krs');
+      const tfootTotalSks = document.getElementById('tfoot-total-sks');
       const elemenJumlah = document.getElementById('jumlah-krs');
       const elemenTotalSks = document.getElementById('total-sks');
 
       isiDropdownMahasiswa(selectMahasiswa);
       isiDropdownMataKuliah(selectMataKuliah);
-      renderTabelKrs(tbodyKrs, elemenJumlah, elemenTotalSks, selectMahasiswa.value);
+      renderTabelKrs(tbodyKrs, tfootKrs, tfootTotalSks, elemenJumlah, elemenTotalSks, selectMahasiswa.value);
 
       selectMahasiswa.addEventListener('change', () => {
-        renderTabelKrs(tbodyKrs, elemenJumlah, elemenTotalSks, selectMahasiswa.value);
+        renderTabelKrs(tbodyKrs, tfootKrs, tfootTotalSks, elemenJumlah, elemenTotalSks, selectMahasiswa.value);
       });
 
       form.addEventListener('submit', (event) => {
@@ -507,7 +537,7 @@
           const daftarBaru = tambahKrs(daftarSaatIni, nim, kodeMk);
           localStorage.setItem(KRS_KEY, JSON.stringify(daftarBaru));
           selectMataKuliah.value = '';
-          renderTabelKrs(tbodyKrs, elemenJumlah, elemenTotalSks, nim);
+          renderTabelKrs(tbodyKrs, tfootKrs, tfootTotalSks, elemenJumlah, elemenTotalSks, nim);
           tampilkanPesan(elemenPesan, 'Mata kuliah berhasil diambil ke KRS.', 'success');
         } catch (error) {
           tampilkanPesan(elemenPesan, error.message, 'error');
