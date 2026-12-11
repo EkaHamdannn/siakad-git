@@ -37,4 +37,19 @@ function tambahMahasiswa(daftar, data) {
   return [...daftar, mahasiswaBaru];
 }
 
-if (typeof module !== 'undefined') module.exports = { tambahMahasiswa };
+/**
+ * Menghapus data mahasiswa berdasarkan NIM tanpa memutasi array asal.
+ * @param {Array<Object>} daftar
+ * @param {string} nim
+ * @returns {Array<Object>}
+ */
+function hapusMahasiswa(daftar, nim) {
+  if (!Array.isArray(daftar)) {
+    throw new Error('Daftar mahasiswa harus berupa array.');
+  }
+
+  const targetNim = String(nim ?? '').trim();
+  return daftar.filter((mhs) => String(mhs?.nim ?? '').trim() !== targetNim);
+}
+
+if (typeof module !== 'undefined') module.exports = { tambahMahasiswa, hapusMahasiswa };

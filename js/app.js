@@ -44,7 +44,7 @@ function renderTabelMahasiswa(tbody, elemenJumlah) {
 
   tbody.innerHTML = daftar
     .map(
-      (mhs, index) => `<tr><td>${index + 1}</td><td>${escapeHtml(mhs.nim)}</td><td>${escapeHtml(mhs.nama)}</td><td>${escapeHtml(mhs.prodi ?? mhs.programStudi ?? '')}</td><td></td></tr>`
+      (mhs, index) => `<tr><td>${index + 1}</td><td>${escapeHtml(mhs.nim)}</td><td>${escapeHtml(mhs.nama)}</td><td>${escapeHtml(mhs.prodi ?? mhs.programStudi ?? '')}</td><td><button type="button" class="btn-hapus" data-nim="${escapeHtml(mhs.nim)}">Hapus</button></td></tr>`
     )
     .join('');
 }
@@ -59,6 +59,28 @@ document.addEventListener('DOMContentLoaded', () => {
   const elemenJumlah = document.getElementById('jumlah-mahasiswa');
 
   renderTabelMahasiswa(tbodyMahasiswa, elemenJumlah);
+
+  if (tbodyMahasiswa) {
+    tbodyMahasiswa.addEventListener('click', (event) => {
+      const tombolHapus = event.target.closest('.btn-hapus');
+      if (!tombolHapus) return;
+
+      const nim = tombolHapus.dataset.nim;
+      if (!window.confirm(`Apakah Anda yakin ingin menghapus mahasiswa dengan NIM ${nim}?`)) {
+        return;
+      }
+
+      try {
+        const daftarSaatIni = ambilDaftarMahasiswa();
+        const daftarBaru = hapusMahasiswa(daftarSaatIni, nim);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(daftarBaru));
+        renderTabelMahasiswa(tbodyMahasiswa, elemenJumlah);
+        tampilkanPesan(elemenPesan, 'Data mahasiswa berhasil dihapus.', 'success');
+      } catch (error) {
+        tampilkanPesan(elemenPesan, error.message, 'error');
+      }
+    });
+  }
 
   if (!form) return;
 
